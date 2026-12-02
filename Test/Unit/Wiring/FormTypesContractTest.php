@@ -33,10 +33,10 @@ class FormTypesContractTest extends TestCase
 
     public function testEveryFormEnumValueIsMapped(): void
     {
-        $enumValues = array_merge(
+        $enumValues = array_values(array_unique(array_merge(
             $this->enumValues($this->schema(self::CORE_MODULE), 'ReCaptchaFormEnum'),
             $this->enumValues($this->schema(), 'ReCaptchaFormEnum')
-        );
+        )));
         $plugin = $this->arrayArgument($this->graphQlDi(), AddTurnstileFieldsToFormConfig::class, 'formTypes');
 
         sort($enumValues);
