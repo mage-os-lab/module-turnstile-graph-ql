@@ -55,4 +55,4 @@ Both mappings are added to the core resolver's `formTypes` argument, so they app
 
 `UiConfigResolverInterface` and `UiConfigProviderInterface` are `@api`.
 
-CI installs the package into currently supported Mage-OS versions and checks DI compilation, PHPUnit, the Magento2 coding standard and Composer advisories. The `composer.json` repository entries support CI and consumers without Packagist availability; copy them into the consuming project’s root `composer.json`, because Composer ignores dependency repositories.
+CI installs the package into currently supported Mage-OS versions and checks DI compilation, PHPUnit, the Magento2 coding standard and Composer advisories. The core dependency `mage-os/module-turnstile: ^1.0` resolves from Packagist. The package declares no Composer repositories; CI gets the Mage-OS repository for platform dependencies through Graycore’s `magento_repository` input. Companion CI cannot resolve the core dependency until it is published on Packagist.
