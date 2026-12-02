@@ -12,6 +12,10 @@
             <argument name="providers" xsi:type="array">
                 <item name="mageos_turnstile" xsi:type="object">MageOS\TurnstileGraphQl\Model\Adapter\FrontendTurnstileConfig</item>
             </argument>
+            <argument name="formTypes" xsi:type="array">
+                <item name="RESEND_CONFIRMATION_EMAIL" xsi:type="string">resend_confirmation_email</item>
+                <item name="COUPON_CODE" xsi:type="string">coupon_code</item>
+            </argument>
         </arguments>
         <plugin name="mageos_turnstile_form_fields" type="MageOS\TurnstileGraphQl\Plugin\AddTurnstileFieldsToFormConfig"/>
     </type>
@@ -28,6 +32,8 @@
                 <item name="PRODUCT_REVIEW" xsi:type="string">product_review</item>
                 <item name="SENDFRIEND" xsi:type="string">sendfriend</item>
                 <item name="BRAINTREE" xsi:type="string">braintree</item>
+                <item name="RESEND_CONFIRMATION_EMAIL" xsi:type="string">resend_confirmation_email</item>
+                <item name="COUPON_CODE" xsi:type="string">coupon_code</item>
             </argument>
         </arguments>
     </type>

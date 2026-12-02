@@ -2,6 +2,10 @@ type Query {
     recaptchaFormConfig(formType: ReCaptchaFormEnum!): ReCaptchaConfigOutput @cache(cacheable: false)
 }
 
+enum ReCaptchaFormEnum {
+    COUPON_CODE
+}
+
 enum ReCaptchaTypeEmum {
     MAGEOS_TURNSTILE
 }
