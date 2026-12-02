@@ -1,3 +1,9 @@
 enum ReCaptchaTypeEmum {
     MAGEOS_TURNSTILE
 }
+
+type ReCaptchaConfiguration {
+    size: String @doc(description: "Cloudflare Turnstile widget size: normal, flexible or compact. Null for Google reCAPTCHA types.")
+    appearance: String @doc(description: "Cloudflare Turnstile appearance: always, execute or interaction-only. Null for Google reCAPTCHA types.")
+    action: String @doc(description: "Cloudflare Turnstile action to pass to turnstile.render(); the server rejects tokens issued for another action. Null for Google reCAPTCHA types.")
+}

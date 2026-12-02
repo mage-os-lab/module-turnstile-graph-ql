@@ -13,5 +13,22 @@
                 <item name="mageos_turnstile" xsi:type="object">MageOS\TurnstileGraphQl\Model\Adapter\FrontendTurnstileConfig</item>
             </argument>
         </arguments>
+        <plugin name="mageos_turnstile_form_fields" type="MageOS\TurnstileGraphQl\Plugin\AddTurnstileFieldsToFormConfig"/>
+    </type>
+    <type name="MageOS\TurnstileGraphQl\Plugin\AddTurnstileFieldsToFormConfig">
+        <arguments>
+            <argument name="formTypes" xsi:type="array">
+                <item name="PLACE_ORDER" xsi:type="string">place_order</item>
+                <item name="CONTACT" xsi:type="string">contact</item>
+                <item name="CUSTOMER_LOGIN" xsi:type="string">customer_login</item>
+                <item name="CUSTOMER_FORGOT_PASSWORD" xsi:type="string">customer_forgot_password</item>
+                <item name="CUSTOMER_CREATE" xsi:type="string">customer_create</item>
+                <item name="CUSTOMER_EDIT" xsi:type="string">customer_edit</item>
+                <item name="NEWSLETTER" xsi:type="string">newsletter</item>
+                <item name="PRODUCT_REVIEW" xsi:type="string">product_review</item>
+                <item name="SENDFRIEND" xsi:type="string">sendfriend</item>
+                <item name="BRAINTREE" xsi:type="string">braintree</item>
+            </argument>
+        </arguments>
     </type>
 </config>
