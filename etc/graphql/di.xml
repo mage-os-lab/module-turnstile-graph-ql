@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="MageOS\TurnstileGraphQl\Model\Adapter\FrontendTurnstileConfig"
+                 type="MageOS\TurnstileGraphQl\Model\Adapter\TurnstileConfig">
+        <arguments>
+            <argument name="uiConfigProvider" xsi:type="object">MageOS\Turnstile\Model\Frontend\UiConfigProvider</argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\ReCaptchaWebapiGraphQl\Model\Resolver\ReCaptchaFormConfig">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="mageos_turnstile" xsi:type="object">MageOS\TurnstileGraphQl\Model\Adapter\FrontendTurnstileConfig</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
