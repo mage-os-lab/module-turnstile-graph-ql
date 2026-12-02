@@ -34,10 +34,13 @@ The module extends the core schema instead of adding its own query: `etc/schema.
 
 The server rejects a token whose action differs from the form's `action`. A failed check returns Magento's generic `ReCaptcha validation failed, please try again`.
 
-## Known gaps in the core GraphQL module
+## Changes to the core query
 
-- `RESEND_CONFIRMATION_EMAIL` is in `ReCaptchaFormEnum` but missing from the resolver's form mapping, so querying it fails for every captcha type.
-- The coupon form has no `ReCaptchaFormEnum` value.
+- `recaptchaFormConfig` is redeclared with `@cache(cacheable: false)`. Without it, a GET request that combines it with a cacheable query (for example `cmsPage` or `products`) is stored in the page cache under the other query's tags, and a changed site key or form setting is served stale.
+- `RESEND_CONFIRMATION_EMAIL` is in the core `ReCaptchaFormEnum` but missing from the resolver's `formTypes` mapping, so the query failed for every captcha type. This module adds the mapping to `resend_confirmation_email`.
+- The coupon form had no enum value. This module adds `COUPON_CODE`, mapped to `coupon_code`.
+
+Both mappings are added to the core resolver's `formTypes` argument, so they apply to Google types too.
 
 ## Non-API dependencies
 
@@ -48,6 +51,6 @@ The server rejects a token whose action differs from the form's `action`. A fail
 | Plugin `afterResolve` on `ReCaptchaFormConfig` | `Plugin/AddTurnstileFieldsToFormConfig.php` | The resolver builds a fixed list of fields and does not pass the form to the provider; the plugin is the only place that sees both the form and the result. |
 | `MageOS\Turnstile\Model\Frontend\UiConfigProvider` | `etc/graphql/di.xml` | Storefront Turnstile settings from the core package. |
 | Schema types `ReCaptchaTypeEmum`, `ReCaptchaConfiguration`, `ReCaptchaFormEnum` | `etc/schema.graphqls` | GraphQL types carry no `@api`; the enum value must equal the upper-cased type code because the resolver upper-cases it. |
-| `formTypes` mapping (enum value to form key) | `etc/graphql/di.xml` | Copy of the core resolver's private mapping; keep in sync when Magento adds forms. |
+| `formTypes` argument of `ReCaptchaFormConfig` | `etc/graphql/di.xml` | Extended with two forms, and copied into the plugin. The resolver keeps the merged mapping in a private property; reading it at runtime would need reflection or the ObjectManager's raw argument config, whose format differs between compiled and non-compiled mode. `Test/Unit/Wiring/FormTypesContractTest.php` fails when the copy differs from the core mapping merged with this module's additions, or when an enum value has no mapping. |
 
 `UiConfigResolverInterface` and `UiConfigProviderInterface` are `@api`.
