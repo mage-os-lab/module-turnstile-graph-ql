@@ -20,19 +20,28 @@ class RegistrationTest extends TestCase
         $providers = $this->arrayArgument($xpath, ReCaptchaFormConfig::class, 'providers');
         $this->assertArrayHasKey('mageos_turnstile', $providers);
 
-        $virtualType = $xpath->query(sprintf('/config/virtualType[@name="%s"]', $providers['mageos_turnstile']))->item(0);
+        $virtualType = $xpath->query(
+            sprintf('/config/virtualType[@name="%s"]', $providers['mageos_turnstile'])
+        )->item(0);
         $this->assertNotNull($virtualType, 'Provider virtual type is not declared');
         $this->assertSame(TurnstileConfig::class, $virtualType->getAttribute('type'));
         $this->assertSame(
             'MageOS\Turnstile\Model\Frontend\UiConfigProvider',
-            trim($xpath->query('arguments/argument[@name="uiConfigProvider"]', $virtualType)->item(0)?->textContent ?? '')
+            trim(
+                $xpath->query('arguments/argument[@name="uiConfigProvider"]', $virtualType)->item(0)?->textContent
+                ?? ''
+            )
         );
     }
 
     public function testFieldsPluginIsDeclaredOnTheFormConfigResolver(): void
     {
         $plugins = $this->graphQlDi()->query(
-            sprintf('/config/type[@name="%s"]/plugin[@type="%s"]', ReCaptchaFormConfig::class, AddTurnstileFieldsToFormConfig::class)
+            sprintf(
+                '/config/type[@name="%s"]/plugin[@type="%s"]',
+                ReCaptchaFormConfig::class,
+                AddTurnstileFieldsToFormConfig::class
+            )
         );
 
         $this->assertSame(1, $plugins->length);
@@ -50,7 +59,11 @@ class RegistrationTest extends TestCase
 
         foreach (['size', 'appearance', 'action'] as $name) {
             $this->assertArrayHasKey($name, $fields);
-            $this->assertSame('String', $fields[$name]->type->name->value ?? null, $name . ' must be a nullable String');
+            $this->assertSame(
+                'String',
+                $fields[$name]->type->name->value ?? null,
+                $name . ' must be a nullable String'
+            );
         }
     }
 }
