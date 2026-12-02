@@ -1,3 +1,7 @@
+type Query {
+    recaptchaFormConfig(formType: ReCaptchaFormEnum!): ReCaptchaConfigOutput @cache(cacheable: false)
+}
+
 enum ReCaptchaTypeEmum {
     MAGEOS_TURNSTILE
 }
