@@ -16,6 +16,7 @@ class FormMappingTest extends TestCase
     private const ADDED_FORMS = [
         'RESEND_CONFIRMATION_EMAIL' => 'resend_confirmation_email',
         'COUPON_CODE' => 'coupon_code',
+        'PAYPAL_PAYFLOWPRO' => 'paypal_payflowpro',
     ];
 
     public function testCoreResolverGetsTheMissingFormKeys(): void
@@ -36,8 +37,11 @@ class FormMappingTest extends TestCase
         }
     }
 
-    public function testCouponFormIsAddedToTheEnum(): void
+    public function testCouponAndPayflowFormsAreAddedToTheEnum(): void
     {
-        $this->assertContains('COUPON_CODE', $this->enumValues($this->schema(), 'ReCaptchaFormEnum'));
+        $values = $this->enumValues($this->schema(), 'ReCaptchaFormEnum');
+
+        $this->assertContains('COUPON_CODE', $values);
+        $this->assertContains('PAYPAL_PAYFLOWPRO', $values);
     }
 }

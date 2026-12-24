@@ -15,6 +15,7 @@
             <argument name="formTypes" xsi:type="array">
                 <item name="RESEND_CONFIRMATION_EMAIL" xsi:type="string">resend_confirmation_email</item>
                 <item name="COUPON_CODE" xsi:type="string">coupon_code</item>
+                <item name="PAYPAL_PAYFLOWPRO" xsi:type="string">paypal_payflowpro</item>
             </argument>
         </arguments>
         <plugin name="mageos_turnstile_form_fields" type="MageOS\TurnstileGraphQl\Plugin\AddTurnstileFieldsToFormConfig"/>
@@ -34,6 +35,7 @@
                 <item name="BRAINTREE" xsi:type="string">braintree</item>
                 <item name="RESEND_CONFIRMATION_EMAIL" xsi:type="string">resend_confirmation_email</item>
                 <item name="COUPON_CODE" xsi:type="string">coupon_code</item>
+                <item name="PAYPAL_PAYFLOWPRO" xsi:type="string">paypal_payflowpro</item>
             </argument>
         </arguments>
     </type>
